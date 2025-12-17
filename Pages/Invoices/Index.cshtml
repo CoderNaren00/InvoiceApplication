@@ -1,0 +1,42 @@
+﻿@page
+@using InvoiceApplication.Models
+@model InvoiceApplication.Pages.Invoices.IndexModel
+@{
+}
+
+<h2 class="text-center mb-3">Invoices</h2>
+
+<a class="btn btn-primary mb-1 asp-controller="Invoices" asp-action="Create">New Invoice</a>
+<a class="btn btn-primary" asp-page="/Invoices/Create">Nem Invoice</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Invoice No</th>
+            <th>Status</th>
+            <th>Client</th>
+            <th>Total Price</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var invoice in Model.InvoiceList)
+        {
+            <tr>
+                <td>@invoice.Id</td>
+                <td>@invoice.ClientName</td>
+                <td>@invoice.Status</td>
+                <td>@(invoice.Quantity * invoice.UnitPrice)$</td>
+                <td>@invoice.IssueDate.ToShortDateString()</td>
+                <td>@invoice.DueDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-page="/Invoices/Edit" asp-route-id="@invoice.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-page="/Invoices/Delete" asp-route-id="@invoice.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
